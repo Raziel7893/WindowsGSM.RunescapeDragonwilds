@@ -12,20 +12,6 @@ namespace WindowsGSM.Plugins
 {
     public class RunescapeDragonwilds : SteamCMDAgent
     {
-        #region preparation of the WindowsAPI to send process shutdown signals
-        internal const int CTRL_C_EVENT = 0;
-        [DllImport("kernel32.dll")]
-        internal static extern bool GenerateConsoleCtrlEvent(uint dwCtrlEvent, uint dwProcessGroupId);
-        [DllImport("kernel32.dll", SetLastError = true)]
-        internal static extern bool AttachConsole(uint dwProcessId);
-        [DllImport("kernel32.dll", SetLastError = true, ExactSpelling = true)]
-        internal static extern bool FreeConsole();
-        [DllImport("kernel32.dll")]
-        static extern bool SetConsoleCtrlHandler(ConsoleCtrlDelegate HandlerRoutine, bool Add);
-        delegate Boolean ConsoleCtrlDelegate(uint CtrlType);
-        #endregion
-
-
         // - Plugin Details
         public Plugin Plugin = new Plugin
         {
@@ -153,6 +139,18 @@ namespace WindowsGSM.Plugins
             });
         }
 
+        #region preparation of the WindowsAPI to send process shutdown signals
+        internal const int CTRL_C_EVENT = 0;
+        [DllImport("kernel32.dll")]
+        internal static extern bool GenerateConsoleCtrlEvent(uint dwCtrlEvent, uint dwProcessGroupId);
+        [DllImport("kernel32.dll", SetLastError = true)]
+        internal static extern bool AttachConsole(uint dwProcessId);
+        [DllImport("kernel32.dll", SetLastError = true, ExactSpelling = true)]
+        internal static extern bool FreeConsole();
+        [DllImport("kernel32.dll")]
+        static extern bool SetConsoleCtrlHandler(ConsoleCtrlDelegate HandlerRoutine, bool Add);
+        delegate Boolean ConsoleCtrlDelegate(uint CtrlType);
+        #endregion
         //sends the stop signal to the process
         public static bool SendStopSignal(Process p)
         {
@@ -176,6 +174,5 @@ namespace WindowsGSM.Plugins
             }
             return false;
         }
-
     }
 }
