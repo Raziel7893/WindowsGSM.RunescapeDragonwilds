@@ -3,8 +3,12 @@
 
 ## Notes
 - Configs should be in RSDragonwilds\\Saved\\Config\\WindowsServer\\DedicatedServer.ini (click Browse => ServerFiles)
-- YOU NEED TO SET YOUR PLAYERID: 
+- YOU NEED TO SET FOLLOWING VALUES: 
   - Owner ID: this is your RuneScape: Dragonwilds Player ID. It can be found in-game at the bottom of the Settings Menu. The server will not start without your owner ID.
+  - Server Name: the name of your server, no matter what world it may run.
+  - Default World Name: upon startup, your Dedicated Server will create a default world. This configuration value allows you to decide how you want it to be named.
+  - Admin password: you can enter it in Pause Menu > Settings menu > Server Managment to become an admin
+  - And optional your world password it it should be private
 
 ### Official Documentation
 🗃️ https://dragonwilds.runescape.com/news/how-to-dedicated-servers
